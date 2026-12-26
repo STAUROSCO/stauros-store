@@ -1,23 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, X } from "lucide-react";
-import { toast } from "sonner";
 import { TeePlaceholder } from "@/components/TeePlaceholder";
-import { SizePills } from "@/components/ProductCard";
-import { useCart } from "@/context/CartContext";
-import { findProduct, money, SPECS } from "@/data/products";
+import { SizePills, BuyNow } from "@/components/ProductCard";
+import { findProduct, money, SPECS, FIT_NOTE } from "@/data/products";
 import { EASE } from "@/lib/scroll";
 
-const Body = ({ product, onClose }) => {
+const Body = ({ product }) => {
   const [side, setSide] = useState("back");
   const [size, setSize] = useState(null);
-  const { add, setOpen } = useCart();
-  const addToCart = () => {
-    if (!size) return toast("Select a size first");
-    add(product.id, size);
-    onClose();
-    setOpen(true);
-  };
   return (
     <div className="grid md:grid-cols-2">
       <div className="relative">
@@ -45,14 +36,16 @@ const Body = ({ product, onClose }) => {
           <p className="text-xs tracking-[0.25em] text-[#8C8C8C] mb-3">SELECT SIZE {size && <span className="text-[#F2EFE9]">— {size}</span>}</p>
           <SizePills value={size} onChange={setSize} prefix="modal" large />
         </div>
+        <BuyNow product={product} testId="modal-buy-now" className="py-4" />
         <ul className="border-t border-[#262626]">
           {SPECS.map((s) => (
             <li key={s} className="flex items-center gap-3 py-3 border-b border-[#262626] text-sm"><Check className="w-4 h-4 text-[#8C8C8C]" />{s}</li>
           ))}
         </ul>
-        <button data-testid="modal-add-to-cart" onClick={addToCart} className="bg-[#F2EFE9] text-[#0D0D0D] border border-[#F2EFE9] py-4 text-xs font-semibold tracking-[0.3em] transition-colors duration-300 hover:bg-transparent hover:text-[#F2EFE9]">
-          {size ? `ADD TO CART — ${money(product.price)}` : "SELECT A SIZE"}
-        </button>
+        <div data-testid="modal-fit-note">
+          <p className="text-xs tracking-[0.25em] text-[#8C8C8C] mb-2">FIT & CARE</p>
+          <p className="text-sm text-[#F2EFE9]/80 leading-relaxed">{FIT_NOTE}</p>
+        </div>
       </div>
     </div>
   );
@@ -73,7 +66,7 @@ export const ProductModal = ({ productId, onClose }) => {
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} data-testid="product-modal-backdrop" />
           <motion.div data-lenis-prevent initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ duration: 0.6, ease: EASE }} className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto md:overflow-hidden bg-[#0D0D0D] border border-[#262626]">
             <button data-testid="product-modal-close" onClick={onClose} className="absolute right-3 top-3 z-10 border border-[#262626] bg-[#0D0D0D] p-2 hover:border-[#F2EFE9]" aria-label="Close"><X className="w-4 h-4" /></button>
-            <Body key={product.id} product={product} onClose={onClose} />
+            <Body key={product.id} product={product} />
           </motion.div>
         </motion.div>
       )}
