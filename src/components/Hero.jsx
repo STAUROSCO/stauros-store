@@ -45,7 +45,7 @@ const Lookbook = () => {
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_42%,#F9F6F0,transparent_70%)]" />
         <div className="absolute inset-x-[4%] top-[6%] bottom-[16%]">
-          <TeePhoto img={PRODUCTS[0].back} alt="The Crucifixion Tee — back print" className="mix-blend-multiply" />
+          <TeePhoto img={PRODUCTS[0].back} alt={`${PRODUCTS[0].title} — back print`} className="mix-blend-multiply" />
         </div>
         <Corner pos="left-4 top-4 border-l border-t" />
         <Corner pos="right-4 top-4 border-r border-t" />
@@ -54,7 +54,7 @@ const Lookbook = () => {
         <div style={{ transform: "translateZ(40px)" }} className="absolute inset-x-6 bottom-8 flex items-end justify-between">
           <div>
             <p className="font-mono-s text-xs tracking-[0.3em] text-[#0D0D0D]/60">PLATE I. — JOHN 19:30</p>
-            <p className="font-serif-sharp text-lg mt-1 text-[#0D0D0D]">The Crucifixion Tee</p>
+            <p className="font-serif-sharp text-lg mt-1 text-[#0D0D0D]">{PRODUCTS[0].title}</p>
           </div>
           <p className="font-mono-s text-xs tracking-[0.25em] text-[#0D0D0D]/60">BACK</p>
         </div>
@@ -71,9 +71,9 @@ export const Hero = () => (
       <div className="lg:col-span-7">
         <Fade delay={0.1}><p className="font-mono-s text-xs tracking-[0.35em] text-[#8C8C8C] mb-8">THE FIRST COLLECTION — DROP 01</p></Fade>
         <h1 data-testid="hero-headline" className="font-display font-black uppercase leading-[0.95] tracking-tight text-[13vw] sm:text-7xl lg:text-[6.2rem] xl:text-[7.4rem]">
-          <Line delay={0.25}>Worn</Line>
+          <Line delay={0.25}>Etched</Line>
           <Line delay={0.4} className="pl-[8vw] lg:pl-24">in</Line>
-          <Line delay={0.55}>Truth.</Line>
+          <Line delay={0.55}>Faith.</Line>
         </h1>
         <Fade delay={1.1} className="mt-10 grid sm:grid-cols-[1fr_auto] gap-8 items-end max-w-2xl">
           <p data-testid="hero-subheadline" className="text-sm sm:text-base leading-relaxed text-[#F2EFE9]/80 max-w-md">
