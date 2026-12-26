@@ -9,11 +9,15 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { ProductModal } from "@/components/ProductModal";
 import { Mission } from "@/components/Mission";
 import { Footer } from "@/components/Footer";
+import { SupportModal } from "@/components/SupportModal";
 import { lenisRef } from "@/lib/scroll";
 
 export default function App() {
   const [productId, setProductId] = useState(null);
   const closeModal = useCallback(() => setProductId(null), []);
+  const [support, setSupport] = useState(false);
+  const openSupport = useCallback(() => setSupport(true), []);
+  const closeSupport = useCallback(() => setSupport(false), []);
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.25, smoothWheel: true });
@@ -27,22 +31,23 @@ export default function App() {
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (productId) lenis.stop();
+    if (productId || support) lenis.stop();
     else lenis.start();
-  }, [productId]);
+  }, [productId, support]);
 
   return (
     <div className="grain min-h-screen bg-[#0D0D0D] text-[#F2EFE9]">
       <AnnouncementBar />
-      <Header />
+      <Header onSupport={openSupport} />
       <main>
         <Hero />
         <EditorialMarquee />
         <ProductGrid onOpen={setProductId} />
         <Mission />
       </main>
-      <Footer />
+      <Footer onSupport={openSupport} />
       <ProductModal productId={productId} onClose={closeModal} />
+      <SupportModal open={support} onClose={closeSupport} />
     </div>
   );
 }
