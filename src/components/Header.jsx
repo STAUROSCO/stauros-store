@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { CrossMark } from "@/components/CrossMark";
-import { useCart } from "@/context/CartContext";
 import { scrollToId, EASE } from "@/lib/scroll";
 
 const NAV = [
   { label: "Shop", id: "shop" },
   { label: "The Mission", id: "mission" },
-  { label: "Sizing", id: "sizing" },
 ];
 
 export const AnnouncementBar = () => (
@@ -17,18 +15,11 @@ export const AnnouncementBar = () => (
   </div>
 );
 
-const CartButton = () => {
-  const { count, setOpen } = useCart();
-  return (
-    <button data-testid="header-cart-button" onClick={() => setOpen(true)} className="group relative flex items-center gap-2 border border-[#262626] px-3 py-2 transition-colors duration-300 hover:border-[#F2EFE9]" aria-label="Open cart">
-      <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
-      <span className="hidden sm:inline text-xs tracking-[0.2em]">CART</span>
-      <motion.span key={count} data-testid="header-cart-count" initial={{ scale: 1.6 }} animate={{ scale: 1 }} transition={{ duration: 0.4, ease: EASE }} className="min-w-[20px] h-5 px-1 bg-[#F2EFE9] text-[#0D0D0D] text-[11px] font-semibold flex items-center justify-center">
-        {count}
-      </motion.span>
-    </button>
-  );
-};
+const ShopButton = () => (
+  <button data-testid="header-shop-button" onClick={() => scrollToId("shop")} className="border border-[#262626] px-4 py-2 text-xs tracking-[0.2em] transition-colors duration-300 hover:border-[#F2EFE9]">
+    SHOP DROP 01
+  </button>
+);
 
 export const Header = () => {
   const [menu, setMenu] = useState(false);
@@ -48,7 +39,7 @@ export const Header = () => {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <CartButton />
+          <div className="hidden sm:block"><ShopButton /></div>
           <button data-testid="mobile-menu-toggle" onClick={() => setMenu((m) => !m)} className="md:hidden border border-[#262626] p-2" aria-label="Menu">
             {menu ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
