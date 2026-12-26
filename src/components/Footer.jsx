@@ -1,16 +1,10 @@
 import { CrossMark } from "@/components/CrossMark";
+import { SOCIALS, SUPPORT_EMAIL } from "@/components/SupportModal";
 import { scrollToId } from "@/lib/scroll";
-
-const SOCIALS = [
-  { label: "Instagram", href: "https://www.instagram.com/stauros_co/" },
-  { label: "TikTok", href: "https://www.tiktok.com/@stauros.co" },
-  { label: "YouTube", href: "https://www.youtube.com/@staurosco" },
-  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597826050447" },
-];
 
 const Label = ({ children }) => <p className="font-mono-s text-xs tracking-[0.3em] text-[#8C8C8C] mb-4">{children}</p>;
 
-export const Footer = () => (
+export const Footer = ({ onSupport }) => (
   <footer data-testid="site-footer" className="border-t border-[#262626] overflow-hidden">
     <div className="mx-auto max-w-[1500px] px-5 sm:px-8 pt-20 pb-10">
       <div className="grid md:grid-cols-3 gap-10 items-start">
@@ -30,8 +24,8 @@ export const Footer = () => (
       </div>
       <div className="mt-16 grid sm:grid-cols-2 gap-10 border-t border-[#262626] pt-10">
         <div>
-          <Label>SUPPORT</Label>
-          <a data-testid="footer-support-email" href="mailto:Staurosco770@gmail.com" className="link-underline pb-1 text-sm sm:text-base text-[#F2EFE9]">Staurosco770@gmail.com</a>
+          <button data-testid="footer-support-label" onClick={onSupport} className="block font-mono-s text-xs tracking-[0.3em] text-[#8C8C8C] mb-4 hover:text-[#F2EFE9] transition-colors">SUPPORT</button>
+          <button data-testid="footer-support-email" onClick={onSupport} className="link-underline pb-1 text-sm sm:text-base text-[#F2EFE9]">{SUPPORT_EMAIL}</button>
         </div>
         <div className="sm:text-right">
           <Label>FOLLOW</Label>
