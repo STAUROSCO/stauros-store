@@ -1,18 +1,16 @@
 import { useState } from "react";
-import { toast } from "sonner";
-import { Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { TeePlaceholder } from "@/components/TeePlaceholder";
-import { useCart } from "@/context/CartContext";
 import { SIZES, money } from "@/data/products";
 
 export const SizePills = ({ value, onChange, prefix, large = false }) => (
-  <div className="flex gap-1.5">
+  <div className="flex flex-wrap gap-1.5">
     {SIZES.map((s) => (
       <button
         key={s}
         data-testid={`${prefix}-size-${s}`}
         onClick={() => onChange(s)}
-        className={`${large ? "h-12 w-14 text-sm" : "h-9 w-10 text-xs"} border font-medium transition-colors duration-300 ${value === s ? "bg-[#F2EFE9] text-[#0D0D0D] border-[#F2EFE9]" : "border-[#262626] text-[#F2EFE9] hover:border-[#8C8C8C]"}`}
+        className={`${large ? "h-12 w-14 text-sm" : "h-9 w-11 text-xs"} border font-medium transition-colors duration-300 ${value === s ? "bg-[#F2EFE9] text-[#0D0D0D] border-[#F2EFE9]" : "border-[#262626] text-[#F2EFE9] hover:border-[#8C8C8C]"}`}
       >
         {s}
       </button>
@@ -20,15 +18,21 @@ export const SizePills = ({ value, onChange, prefix, large = false }) => (
   </div>
 );
 
+export const BuyNow = ({ product, testId, className = "" }) => (
+  <a
+    data-testid={testId}
+    href={product.link}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`group flex items-center justify-center gap-2 bg-[#F2EFE9] text-[#0D0D0D] border border-[#F2EFE9] text-xs font-semibold tracking-[0.25em] transition-colors duration-300 hover:bg-transparent hover:text-[#F2EFE9] ${className}`}
+  >
+    BUY NOW <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-45" />
+  </a>
+);
+
 export const ProductCard = ({ product, onOpen }) => {
   const [side, setSide] = useState("front");
   const [size, setSize] = useState(null);
-  const { add, setOpen } = useCart();
-  const quickAdd = () => {
-    if (!size) return toast("Select a size first", { description: product.title });
-    add(product.id, size);
-    toast.success(`${product.title} — ${size}`, { description: "Added to cart", action: { label: "View cart", onClick: () => setOpen(true) } });
-  };
   return (
     <article data-testid={`product-card-${product.id}`} className="group border border-[#262626] bg-[#0D0D0D] transition-colors duration-500 hover:border-[#383838]">
       <button
@@ -63,9 +67,7 @@ export const ProductCard = ({ product, onOpen }) => {
           <button data-testid={`product-view-details-${product.id}`} onClick={() => onOpen(product.id)} className="border border-[#262626] py-3 text-xs tracking-[0.2em] transition-colors duration-300 hover:border-[#F2EFE9]">
             VIEW DETAILS
           </button>
-          <button data-testid={`product-add-to-cart-${product.id}`} onClick={quickAdd} className="flex items-center justify-center gap-2 bg-[#F2EFE9] text-[#0D0D0D] border border-[#F2EFE9] py-3 text-xs font-semibold tracking-[0.2em] transition-colors duration-300 hover:bg-transparent hover:text-[#F2EFE9]">
-            <Plus className="w-3.5 h-3.5" /> ADD TO CART
-          </button>
+          <BuyNow product={product} testId={`product-buy-now-${product.id}`} className="py-3" />
         </div>
       </div>
     </article>
