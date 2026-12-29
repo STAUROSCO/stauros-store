@@ -1,7 +1,7 @@
 import Marquee from "react-fast-marquee";
 import { CrossMark } from "@/components/CrossMark";
 
-const WORDS = ["It is finished", "Remember me", "Be not afraid", "Worn in truth", "Made to testify", "Stauros Co."];
+const WORDS = ["It is finished", "Remember me", "Be not afraid", "Etched in faith", "Made to testify", "Stauros Co."];
 
 export const EditorialMarquee = () => (
   <section data-testid="editorial-marquee" className="border-b border-[#262626] bg-[#111] py-6 sm:py-8 overflow-hidden">
