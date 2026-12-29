@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { TeePlaceholder } from "@/components/TeePlaceholder";
@@ -22,8 +23,42 @@ const Arrow = ({ dir, onClick, testId }) => (
 export const Gallery = ({ product, index, setIndex, side, prefix, className = "" }) => {
   const total = product.gallery.length;
   const step = (d) => setIndex((index + d + total) % total);
+  const touch = useRef({ x: 0, y: 0, dx: 0, horizontal: false, swiped: false });
+  const onTouchStart = (e) => {
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY, dx: 0, horizontal: false, swiped: false };
+  };
+  const onTouchMove = (e) => {
+    const t = e.touches[0];
+    const dx = t.clientX - touch.current.x;
+    const dy = t.clientY - touch.current.y;
+    touch.current.dx = dx;
+    if (!touch.current.horizontal && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) touch.current.horizontal = true;
+    if (touch.current.horizontal) e.stopPropagation();
+  };
+  const onTouchEnd = (e) => {
+    const { horizontal, dx } = touch.current;
+    if (!horizontal) return;
+    e.stopPropagation();
+    touch.current.swiped = true;
+    if (Math.abs(dx) >= 40) step(dx < 0 ? 1 : -1);
+  };
+  const onClickCapture = (e) => {
+    if (!touch.current.swiped) return;
+    touch.current.swiped = false;
+    e.stopPropagation();
+    e.preventDefault();
+  };
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div
+      data-testid={`${prefix}-gallery`}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onClickCapture={onClickCapture}
+      style={{ touchAction: "pan-y" }}
+      className={`relative overflow-hidden select-none ${className}`}
+    >
       <motion.div className="absolute inset-0" initial={false} animate={{ opacity: index === 0 ? 1 : 0 }} transition={{ duration: 0.6 }}>
         <TeePlaceholder product={product} side={side} className="w-full h-full" />
       </motion.div>
