@@ -12,6 +12,12 @@ const CDN = "https://customer-assets-gfyr7b9c.emergentagent.net/job_worn-in-trut
 
 export const FRONT_IMG = { src: `${CDN}/9244d6e0d872225e_Screenshot%202026-12-13%20145835.png`, clip: "inset(0 8% 1% 1%)" };
 
+const look = (n) => ({ src: encodeURI(`/images/lookbook/Mockup-R00108-C001-V7-261229${n === "" ? "" : ` (${n})`}.jpeg`), clip: "none", model: true });
+
+const BACK_01 = { src: `${CDN}/925b95dad0d9413d_Screenshot%202026-12-12%20190251.png`, clip: "none" };
+const BACK_02 = { src: `${CDN}/81901652f59720ec_Screenshot%202026-12-12%20190301.png`, clip: "none" };
+const BACK_03 = { src: `${CDN}/785937daf340c312_Screenshot%202026-12-13%20145842.png`, clip: "inset(0 6% 0 0)" };
+
 export const PRODUCTS = [
   {
     id: "crucifixion",
@@ -22,7 +28,8 @@ export const PRODUCTS = [
     citation: "John 19:30",
     price: 28,
     plate: "Plate I — Golgotha",
-    back: { src: `${CDN}/925b95dad0d9413d_Screenshot%202026-12-12%20190251.png`, clip: "none" },
+    back: BACK_01,
+    gallery: [BACK_01, look(2), look(1), look(3), look("")],
   },
   {
     id: "samson",
@@ -33,7 +40,8 @@ export const PRODUCTS = [
     citation: "Judges 16:28",
     price: 28,
     plate: "Plate II — The Pillars",
-    back: { src: `${CDN}/81901652f59720ec_Screenshot%202026-12-12%20190301.png`, clip: "none" },
+    back: BACK_02,
+    gallery: [BACK_02, look(6), look(4), look(5), look(7)],
   },
   {
     id: "walking-on-water",
@@ -44,7 +52,8 @@ export const PRODUCTS = [
     citation: "Matthew 14:27",
     price: 28,
     plate: "Plate III — The Sea",
-    back: { src: `${CDN}/785937daf340c312_Screenshot%202026-12-13%20145842.png`, clip: "inset(0 6% 0 0)" },
+    back: BACK_03,
+    gallery: [BACK_03, look(8), look(9), look(10), look(11)],
   },
 ];
 
