@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { TeePlaceholder } from "@/components/TeePlaceholder";
+import { Gallery } from "@/components/Gallery";
 import { SIZES, money } from "@/data/products";
 
 export const SizePills = ({ value, onChange, prefix, large = false }) => (
@@ -32,23 +32,28 @@ export const BuyNow = ({ product, testId, className = "" }) => (
 
 export const ProductCard = ({ product, onOpen }) => {
   const [side, setSide] = useState("front");
+  const [slide, setSlide] = useState(0);
   const [size, setSize] = useState(null);
+  const showSide = (s) => { setSlide(0); setSide(s); };
   return (
     <article data-testid={`product-card-${product.id}`} className="group border border-[#262626] bg-[#0D0D0D] transition-colors duration-500 hover:border-[#383838]">
-      <button
+      <div
+        role="button"
+        tabIndex={0}
         data-testid={`product-image-${product.id}`}
         onClick={() => onOpen(product.id)}
+        onKeyDown={(e) => { if (e.key === "Enter") onOpen(product.id); }}
         onMouseEnter={() => setSide("back")}
         onMouseLeave={() => setSide("front")}
-        className="relative block w-full aspect-[4/5] overflow-hidden"
+        className="relative block w-full aspect-[4/5] overflow-hidden cursor-pointer"
         aria-label={`View ${product.title}`}
       >
-        <TeePlaceholder product={product} side={side} className="w-full h-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" />
-        <span className="absolute right-3 top-3 font-display text-4xl text-[#0D0D0D]/20">{product.no}</span>
-      </button>
+        <Gallery product={product} index={slide} setIndex={setSlide} side={side} prefix={`card-${product.id}`} className="w-full h-full" />
+        <span className="pointer-events-none absolute right-3 top-3 z-10 font-display text-4xl text-[#0D0D0D]/20">{product.no}</span>
+      </div>
       <div className="flex border-y border-[#262626]">
         {["front", "back"].map((s) => (
-          <button key={s} data-testid={`product-${product.id}-toggle-${s}`} onClick={() => setSide(s)} className={`flex-1 py-2 font-mono-s text-[11px] tracking-[0.3em] uppercase transition-colors duration-300 ${side === s ? "bg-[#161616] text-[#F2EFE9]" : "text-[#8C8C8C] hover:text-[#F2EFE9]"}`}>
+          <button key={s} data-testid={`product-${product.id}-toggle-${s}`} onClick={() => showSide(s)} className={`flex-1 py-2 font-mono-s text-[11px] tracking-[0.3em] uppercase transition-colors duration-300 ${slide === 0 && side === s ? "bg-[#161616] text-[#F2EFE9]" : "text-[#8C8C8C] hover:text-[#F2EFE9]"}`}>
             {s}
           </button>
         ))}
